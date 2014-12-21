@@ -1,4 +1,8 @@
+It is useful to have Jenkins or another continuous integration server automatically generate and archive the reports for you.
+
 If you are working on a large software project it is likely divided into a number of modules. It is useful to report issues on a per module basis.
+
+You can use the following script to archive and generate the JSON reports for you.
 
 ```bash 
 cp $WORKSPACE/Path/To/compile_commands.json .
