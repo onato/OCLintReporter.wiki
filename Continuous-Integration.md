@@ -2,13 +2,27 @@ It is useful to have Jenkins or another continuous integration server automatica
 
 If you are working on a large software project it is likely divided into a number of modules. It is useful to report issues on a per module basis.
 
+Build your OCLint report as follows.
+
+```bash 
+#!/usr/bin/env bash
+
+PATH=/Applications/oclint/bin:$PATH
+TARGET_PATH=results
+mkdir -p $TARGET_PATH
+
+oclint-xcodebuild
+
+oclint-json-compilation-database --exclude _ -v -- -rc=LONG_LINE=150 oclint_args "-report-type json -o $TARGET_PATH/report.json -max-priority-1=9999 -max-priority-2=9999 -max-priority-3=9999"
+```
+
 You can use the following shell script to archive and generate the JSON reports for you.
 
 ```bash 
 #!/usr/bin/env bash
 
 CODE_SMELLS_DIR=/Library/Server/Web/Data/Sites/Default/oclint/
-REPORT_LOCATION="report.json"
+REPORT_LOCATION="results/report.json"
 REPORT_NAME=$(basename `pwd`)
 REPORTER="json"
 REPORTS_DIR=$CODE_SMELLS_DIR"reports/"
